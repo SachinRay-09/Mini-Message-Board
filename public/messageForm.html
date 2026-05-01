@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Message</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f8;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        padding: 40px 16px;
+        min-height: 100vh;
+      }
+
+      .container {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        padding: 32px;
+        width: 100%;
+        max-width: 480px;
+        height: fit-content;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+        color: #1a1a2e;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 28px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 20px;
+      }
+
+      label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #444;
+      }
+
+      input,
+      textarea {
+        border: 1px solid #d0d0d0;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.2s;
+        resize: vertical;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #a08080;
+      }
+
+      textarea {
+        min-height: 100px;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .submit-btn {
+        border: none;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        background: #1a1a2e;
+        color: #fff;
+        transition: background 0.2s;
+      }
+
+      .submit-btn:hover {
+        background: #2e2e50;
+      }
+
+      .back-btn {
+        border: 1px solid #c9b8b8;
+        border-radius: 6px;
+        padding: 10px 20px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        background: #fff;
+        color: #333;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: background 0.2s, border-color 0.2s;
+      }
+
+      .back-btn:hover {
+        background: #f0eaea;
+        border-color: #a08080;
+      }
+
+      #status {
+        margin-top: 16px;
+        font-size: 0.9rem;
+        min-height: 20px;
+      }
+
+      #status.success {
+        color: #2e7d32;
+      }
+
+      #status.error {
+        color: #c62828;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>New Message</h1>
+      <h3>Fill in the form below to post a message</h3>
+
+      <form id="message-form">
+        <div class="form-group">
+          <label for="user">Username</label>
+          <input
+            type="text"
+            id="user"
+            name="user"
+            placeholder="Enter your name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="text">Message <span style="color:#c62828">*</span></label>
+          <textarea
+            id="text"
+            name="text"
+            placeholder="Write your message..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="submit-btn">Post Message</button>
+          <a href="/" class="back-btn">Back</a>
+        </div>
+      </form>
+
+      <p id="status"></p>
+    </div>
+
+    <script>
+      const form = document.getElementById("message-form");
+      const status = document.getElementById("status");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const user = document.getElementById("user").value.trim();
+        const text = document.getElementById("text").value.trim();
+
+        if (!text) {
+          status.textContent = "Message text is required.";
+          status.className = "error";
+          return;
+        }
+
+        try {
+          const res = await fetch("/api/messages", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ user, text }),
+          });
+
+          if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.error || "Failed to post message");
+          }
+
+          status.textContent = "Message posted successfully!";
+          status.className = "success";
+          form.reset();
+        } catch (err) {
+          status.textContent = err.message;
+          status.className = "error";
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <title>Message Board</title>
+    <!-- <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f8;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        padding: 40px 16px;
+        min-height: 100vh;
+      }
+
+      .container {
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        padding: 32px;
+        width: 100%;
+        max-width: 640px;
+        height: fit-content;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+        color: #1a1a2e;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+        font-weight: 400;
+        color: #666;
+        margin-bottom: 24px;
+      }
+
+      .msg-btn {
+        border: 1px solid #c9b8b8;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        background: #fff;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+
+      .msg-btn:hover {
+        background: #f0eaea;
+        border-color: #a08080;
+      }
+
+      #output {
+        margin-top: 20px;
+      }
+    </style> -->
+  </head>
+  <body>
+    <a href="http://localhost:8000/new"><button class="contact-btn">Contact Me</button></a>
+    <div class="container">
+      <h1>Mini Message Board</h1>
+      <h3>You can retrieve, add and delete your messages here</h3>
+      <button class="msg-btn" id="msg-btn">Get Messages</button>
+      <div id="output" class="output"></div>
+    </div>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
